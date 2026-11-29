@@ -3,7 +3,7 @@ package analyser
 import (
 	"strconv"
 
-	"github.com/markus-wa/demoinfocs-golang/v5/pkg/demoinfocs/msg"
+	"github.com/markus-wa/demoinfocs-golang/v6/pkg/demoinfocs/msg"
 )
 
 func (analyser *Analyser) registerNetMessageHandlers() {

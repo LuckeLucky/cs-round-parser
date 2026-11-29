@@ -1,15 +1,15 @@
 package analyser
 
 import (
+	"context"
 	"io"
 
-	demoinfocs "github.com/markus-wa/demoinfocs-golang/v5/pkg/demoinfocs"
+	demoinfocs "github.com/markus-wa/demoinfocs-golang/v6/pkg/demoinfocs"
 )
 
 type Analyser struct {
-	parser demoinfocs.Parser
+	parser *demoinfocs.Parser
 
-	cfg     demoinfocs.ParserConfig
 	mapName string
 
 	rounds        []*Round
@@ -38,9 +38,8 @@ type Analyser struct {
 
 func NewAnalyser(demostream io.Reader, isSimpleReader bool) *Analyser {
 	analyser := &Analyser{}
-	analyser.cfg = demoinfocs.DefaultParserConfig
 
-	parser := demoinfocs.NewParserWithConfig(demostream, analyser.cfg)
+	parser := demoinfocs.NewParser(demostream)
 	analyser.parser = parser
 	analyser.isSimpleReader = isSimpleReader
 
@@ -55,7 +54,7 @@ func (analyser *Analyser) FirstParse() {
 	analyser.registerMatchEventHandlers()
 
 	// Parse to end
-	err := analyser.parser.ParseToEnd()
+	err := analyser.parser.ParseToEnd(context.Background())
 	if err != demoinfocs.ErrUnexpectedEndOfDemo {
 		analyser.printEndOfParsing()
 	}
