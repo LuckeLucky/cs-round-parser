@@ -1,4 +1,7 @@
 # cs-round-parser
+
+Fork of LuckeLucky's original project. ALl credit to him. 
+
 Output round by round score of a counterstrike match, along with the details of the participants and spectators.
 
 # Example Output
